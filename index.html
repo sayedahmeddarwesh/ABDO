@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حكايتنا ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:wght@400;700&display=swap');
+
+:root {
+  --gold: #d8b477;
+  --dark: #160e16;
+  --pink: #f2b9cc;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--dark);
+  color: #fff;
+  font-family: 'Cairo', sans-serif;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#login {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background:
+    linear-gradient(#160e16aa, #160e16dd),
+    url("images/cover.jpg") center/cover;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 390px;
+  padding: 35px 25px;
+  text-align: center;
+  background: #211520d9;
+  border: 1px solid #d8b47788;
+  border-radius: 25px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 15px 60px #0008;
+}
+
+.login-box h1 {
+  color: var(--gold);
+  font-family: 'Amiri', serif;
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.login-box p {
+  color: #eee;
+  margin-bottom: 23px;
+}
+
+#password {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d8b47788;
+  background: #ffffff12;
+  color: white;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 19px;
+  outline: none;
+}
+
+#enterBtn {
+  width: 100%;
+  padding: 13px;
+  margin-top: 17px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #d8b477, #a77b43);
+  color: #24131b;
+  font-weight: 800;
+  font-size: 17px;
+}
+
+#error {
+  color: #ff9ba9;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+#website {
+  min-height: 100vh;
+  animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+header {
+  padding: 20px;
+  text-align: center;
+  border-bottom: 1px solid #d8b47733;
+}
+
+.logo {
+  color: var(--gold);
+  font-family: 'Amiri', serif;
+  font-size: 27px;
+}
+
+section {
+  padding: 65px 20px;
+  text-align: center;
+}
+
+.hero {
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background:
+    linear-gradient(#160e1699, #160e16ee),
+    url("images/cover.jpg") center/cover;
+}
+
+.hero h1 {
+  font-family: 'Amiri', serif;
+  color: var(--gold);
+  font-size: clamp(36px, 8vw, 65px);
+  margin-bottom: 20px;
+}
+
+.hero p {
+  max-width: 650px;
+  color: #f5e9ef;
+  line-height: 2.2;
+  font-size: 18px;
+}
+
+.gold-line {
+  width: 90px;
+  height: 2px;
+  background: var(--gold);
+  margin: 25px auto;
+}
+
+.main-btn {
+  display: inline-block;
+  padding: 13px 30px;
+  margin: 12px 7px;
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  background: transparent;
+  color: var(--gold);
+  font-size: 16px;
+  transition: .3s;
+}
+
+.main-btn:hover {
+  background: var(--gold);
+  color: #211520;
+  transform: translateY(-3px);
+}
+
+.section-title {
+  color: var(--gold);
+  font-family: 'Amiri', serif;
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.section-description {
+  color: #d8cbd2;
+  line-height: 2;
+  margin-bottom: 30px;
+}
+
+#memories {
+  background: linear-gradient(180deg, #211520, #160e16);
+}
+
+.photo-card {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 15px;
+  background: #ffffff0a;
+  border: 1px solid #d8b47755;
+  border-radius: 22px;
+  box-shadow: 0 15px 45px #0005;
+}
+
+.photo-card img {
+  width: 100%;
+  max-height: 570px;
+  object-fit: contain;
+  border-radius: 15px;
+  display: block;
+  background: #100a10;
+}
+
+.photo-caption {
+  padding: 22px 10px 12px;
+}
+
+.photo-caption h3 {
+  color: var(--gold);
+  font-family: 'Amiri', serif;
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.photo-caption p {
+  color: #f2dce6;
+  line-height: 2;
+  font-size: 16px;
+}
+
+.photo-counter {
+  color: var(--gold);
+  margin-top: 15px;
+}
+
+.navigation {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.navigation button {
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  border-radius: 25px;
+  padding: 10px 25px;
+}
+
+.navigation button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+#letter {
+  background:
+    linear-gradient(#160e16ee, #160e16ee),
+    url("images/cover.jpg") center/cover fixed;
+}
+
+.letter-box {
+  max-width: 750px;
+  margin: auto;
+  padding: 35px 25px;
+  border: 1px solid #d8b47777;
+  border-radius: 22px;
+  background: #ffffff09;
+  line-height: 2.5;
+  color: #f7e8ee;
+  font-size: 18px;
+}
+
+.letter-box h2 {
+  color: var(--gold);
+  font-family: 'Amiri', serif;
+  font-size: 37px;
+  margin-bottom: 20px;
+}
+
+.special-date {
+  color: var(--gold);
+  font-size: 25px;
+  margin-top: 25px;
+}
+
+#contact {
+  background: #211520;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 13px;
+  max-width: 650px;
+  margin: auto;
+}
+
+.social-links a {
+  text-decoration: none;
+  color: var(--gold);
+  border: 1px solid #d8b47788;
+  padding: 12px 24px;
+  border-radius: 30px;
+  transition: .3s;
+}
+
+.social-links a:hover {
+  background: var(--gold);
+  color: #211520;
+}
+
+footer {
+  text-align: center;
+  padding: 27px 15px;
+  color: #c9b7c1;
+  border-top: 1px solid #d8b47744;
+  font-size: 13px;
+  line-height: 2.2;
+}
+
+footer strong {
+  color: var(--gold);
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  z-index: 999;
+  pointer-events: none;
+  color: #f4a9c5;
+  animation: fly 7s linear forwards;
+  text-shadow: 0 0 12px #ff9acb;
+}
+
+@keyframes fly {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(.6);
+    opacity: 0;
+  }
+  15% { opacity: .9; }
+  100% {
+    transform: translateY(-110vh) rotate(360deg) scale(1.4);
+    opacity: 0;
+  }
+}
+
+@media(max-width:600px) {
+  section { padding: 48px 15px; }
+  .hero { min-height: 75vh; }
+  .hero p { font-size: 16px; }
+  .letter-box { padding: 25px 17px; font-size: 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="backgroundMusic" src="./love.mp3" loop preload="auto"></audio>
+
+<div id="login">
+  <div class="login-box">
+    <h1>حكايتنا ❤️</h1>
+    <p>فيه حكايات بتستاهل تفضل جوانا للأبد</p>
+
+    <input type="password" id="password" placeholder="اكتبي كلمة السر">
+
+    <button id="enterBtn" onclick="enterWebsite()">
+      دخول ❤️
+    </button>
+
+    <div id="error"></div>
+  </div>
+</div>
+
+<div id="website" class="hidden">
+
+<header>
+  <div class="logo">حكايتنا الجميلة ❤️</div>
+</header>
+
+<section class="hero">
+  <h1>إنتِ أجمل حكاية</h1>
+  <div class="gold-line"></div>
+
+  <p>
+    مش كل الصدف بتعدي عادي،
+    فيه صدف بتبقى بداية لحكاية نفسنا متخلصش أبداً...
+    وإنتِ أجمل صدفة حصلتلي.
+    <br>
+    وجودك خلّى لحاجات كتير معنى أجمل.
+  </p>
+
+  <button class="main-btn" onclick="openMemories()">
+    افتح ذكرياتنا ❤️
+  </button>
+</section>
+
+<section id="memories" class="hidden">
+
+  <h2 class="section-title">ذكرياتنا ❤️</h2>
+
+  <p class="section-description">
+    كل صورة هنا وراها حكاية وذكرى غالية.
+  </p>
+
+  <div class="photo-card">
+    <img id="memoryImage" src="images/photo1.jpg" alt="ذكرى">
+
+    <div class="photo-caption">
+      <h3 id="memoryTitle">ذكرى جميلة</h3>
+      <p id="memoryText"></p>
+      <div class="photo-counter" id="counter"></div>
+    </div>
+  </div>
+
+  <div class="navigation">
+    <button id="previousBtn" onclick="previousPhoto()">السابق</button>
+    <button id="nextBtn" onclick="nextPhoto()">التالي ❤️</button>
+  </div>
+
+  <button id="letterBtn" class="main-btn hidden" onclick="showLetter()">
+    رسالة ليكي 💌
+  </button>
+
+</section>
+
+<section id="letter" class="hidden">
+
+  <div class="letter-box" id="letterBox">
+
+    <h2>رسالة ليكي 💌</h2>
+
+    <p>
+      مش عارف أبدأ كلامي منين، بس عارف إن فيه حاجات
+      جوايا أكبر من إنها تتقال في كام سطر.
+      <br><br>
+
+      أنا مبسوط إن طريقنا اتقابل، وإن فيه إنسانة
+      قدرت تخلي الأيام العادية يبقى ليها طعم مختلف.
+      <br><br>
+
+      يمكن الكلام مش دايماً بيعرف يوصف اللي جوانا،
+      بس حبيت أعملك المكان ده علشان كل ما تشوفيه
+      تفتكري إن فيه حد شايف وجودك حاجة جميلة
+      ومميزة في حياته.
+      <br><br>
+
+      أتمنى نفضل نضيف ذكريات حلوة لحكايتنا،
+      ونفتكر دايماً إن أجمل اللحظات هي اللي بنعيشها
+      بصدق ومن قلبنا.
+    </p>
+
+    <div class="special-date">
+      14 / 8 / 2023 ❤️
+    </div>
+
+    <p>
+      ذكرى أول كلام بينا...
+      وتاريخ ليه مكانة خاصة في قلبي.
+    </p>
+
+  </div>
+
+  <button id="contactBtn" class="main-btn hidden" onclick="showContact()">
+    تواصل معنا ❤️
+  </button>
+
+</section>
+
+<section id="contact" class="hidden">
+
+  <h2 class="section-title">تواصل معنا</h2>
+
+  <p class="section-description">
+    كل الطرق اللي تقدري توصليلي بيها ❤️
+  </p>
+
+  <div class="social-links">
+
+    <a href="tel:01095621472">اتصال هاتفي</a>
+
+    <a href="https://wa.me/201095621472" target="_blank" rel="noopener">
+      WhatsApp
+    </a>
+
+    <a href="https://www.facebook.com/share/1FWiZqNg54/"
+       target="_blank" rel="noopener">
+      Facebook
+    </a>
+
+    <a href="https://www.instagram.com/sayed_73928?hvrq=MW90M2MzN2s3OWZndw=="
+       target="_blank" rel="noopener">
+      Instagram
+    </a>
+
+    <a href="https://www.tiktok.com/@sayeddarwish87?_r=1&_t=ZS-9C7DrSWzW8v"
+       target="_blank" rel="noopener">
+      TikTok
+    </a>
+
+  </div>
+
+</section>
+
+<footer>
+  جميع الحقوق محفوظة © 2026
+  <br>
+  <strong>Designed by Eng/sayed Darwish2026</strong>
+</footer>
+
+</div>
+
+<script>
+
+const correctPassword = "27/6/2010";
+const music = document.getElementById("backgroundMusic");
+
+function enterWebsite() {
+  const password = document.getElementById("password").value;
+  const error = document.getElementById("error");
+
+  if (password !== correctPassword) {
+    error.textContent = "كلمة السر مش صحيحة، حاولي تاني ❤️";
+    return;
+  }
+
+  error.textContent = "";
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("website").classList.remove("hidden");
+
+  music.volume = 0.65;
+  music.play().catch(() => {
+    console.log("المتصفح منع التشغيل التلقائي للصوت.");
+  });
+
+  startHearts();
+}
+
+document.getElementById("password").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") enterWebsite();
+});
+
+function hideSections() {
+  document.getElementById("memories").classList.add("hidden");
+  document.getElementById("letter").classList.add("hidden");
+  document.getElementById("contact").classList.add("hidden");
+}
+
+function openMemories() {
+  hideSections();
+  document.getElementById("memories").classList.remove("hidden");
+  document.getElementById("memories").scrollIntoView({behavior:"smooth"});
+}
+
+function showLetter() {
+  if (currentPhoto !== memories.length - 1) return;
+
+  hideSections();
+  document.getElementById("letter").classList.remove("hidden");
+
+  document.getElementById("contactBtn").classList.add("hidden");
+
+  document.getElementById("letter").scrollIntoView({behavior:"smooth"});
+
+  watchLetterEnd();
+}
+
+function watchLetterEnd() {
+  const contactBtn = document.getElementById("contactBtn");
+
+  if (letterObserver) letterObserver.disconnect();
+
+  letterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        contactBtn.classList.remove("hidden");
+      }
+    });
+  }, {
+    threshold: 0.5
+  });
+
+  letterObserver.observe(document.querySelector(".special-date"));
+}
+
+function showContact() {
+  hideSections();
+  document.getElementById("contact").classList.remove("hidden");
+  document.getElementById("contact").scrollIntoView({behavior:"smooth"});
+}
+
+const memories = [
+  {
+    image: "images/photo1.jpg",
+    title: "أول ذكرى ❤️",
+    text: "فيه صور بتفضل محفورة في القلب، ودي واحدة من أجمل الذكريات."
+  },
+  {
+    image: "images/photo2.jpg",
+    title: "تفاصيل جميلة",
+    text: "أجمل الحاجات ساعات بتكون في أبسط التفاصيل."
+  },
+  {
+    image: "images/photo3.jpg",
+    title: "لحظة غالية",
+    text: "كل لحظة حلوة معاكي تستاهل إنها تفضل في الذاكرة."
+  },
+  {
+    image: "images/photo4.jpg",
+    title: "حكاية مستمرة",
+    text: "لسه فيه ذكريات كتير نفسنا نعيشها ونحكي عنها."
+  },
+  {
+    image: "images/photo5.jpg",
+    title: "أجمل صدفة",
+    text: "بعض الناس وجودها لوحده بيخلي الدنيا أجمل."
+  },
+  {
+    image: "images/photo6.jpg",
+    title: "مش آخر الحكاية",
+    text: "دي مجرد صفحة من حكاية لسه فيها كلام وذكريات كتير."
+  }
+];
+
+let currentPhoto = 0;
+let letterObserver = null;
+
+function displayPhoto() {
+  const photo = memories[currentPhoto];
+
+  document.getElementById("memoryImage").src = photo.image;
+  document.getElementById("memoryTitle").textContent = photo.title;
+  document.getElementById("memoryText").textContent = photo.text;
+
+  document.getElementById("counter").textContent =
+    "الذكرى " + (currentPhoto + 1) + " من " + memories.length;
+
+  document.getElementById("previousBtn").disabled = currentPhoto === 0;
+
+  document.getElementById("nextBtn").disabled =
+    currentPhoto === memories.length - 1;
+
+  const letterBtn = document.getElementById("letterBtn");
+
+  if (currentPhoto === memories.length - 1) {
+    letterBtn.classList.remove("hidden");
+  } else {
+    letterBtn.classList.add("hidden");
+  }
+}
+
+function nextPhoto() {
+  if (currentPhoto < memories.length - 1) {
+    currentPhoto++;
+    displayPhoto();
+  }
+}
+
+function previousPhoto() {
+  if (currentPhoto > 0) {
+    currentPhoto--;
+    displayPhoto();
+  }
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+  heart.textContent = ["♥", "♡", "💗", "💕"][Math.floor(Math.random() * 4)];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (14 + Math.random() * 23) + "px";
+  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 10000);
+}
+
+let heartsStarted = false;
+
+function startHearts() {
+  if (heartsStarted) return;
+  heartsStarted = true;
+  setInterval(createHeart, 500);
+}
+
+displayPhoto();
+
+</script>
+
+</body>
+</html>
